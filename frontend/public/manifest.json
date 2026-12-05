@@ -1,7 +1,7 @@
 {
     "name": "Smart Notification System for Appliances",
     "short_name": "SNSA",
-    "start_url": "SNSA",
+    "start_url": "/",
     "display": "standalone",
     "background_color": "#ffffff",
     "theme_color": "#000000",
