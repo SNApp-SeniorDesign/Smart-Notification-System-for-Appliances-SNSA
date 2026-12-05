@@ -1,20 +1,20 @@
 export const SNSA_SERVICE_UUID =
-  "55A7DC43-48C1-4AD8-BC31-F3D6F08A58A7"
+  "55a7dc43-48c1-4ad8-bc31-f3d6f08a58a7"
 
 export const SERIAL_NUMBER_UUID =
-  "55A7DC43-48C1-4AD8-BC31-F3D6F08A5801"
+  "55a7dc43-48c1-4ad8-bc31-f3d6f08a5801"
 
 export const IS_PAIRED_UUID =
-  "55A7DC43-48C1-4AD8-BC31-F3D6F08A5802"
+  "55a7dc43-48c1-4ad8-bc31-f3d6f08a5802"
 
 export const RECORD_COMMAND_UUID =
-  "55A7DC43-48C1-4AD8-BC31-F3D6F08A5803"
+  "55a7dc43-48c1-4ad8-bc31-f3d6f08a5803"
 
 export const RECORDING_STATUS_UUID =
-"55A7DC43-48C1-4AD8-BC31-F3D6F08A5804"
+  "55a7dc43-48c1-4ad8-bc31-f3d6f08a5804"
 
 export const RECORDING_RESULT_UUID =
-"55A7DC43-48C1-4AD8-BC31-F3D6F08A5805"
+  "55a7dc43-48c1-4ad8-bc31-f3d6f08a5805"
 
 const snsaDevices = new Map<string, SNSABluetoothDevice>
 
@@ -169,7 +169,7 @@ export async function getSNSAService(
   
     if (!device) {
       throw new Error(
-        `SNSA device #{serialNumber} has not been selected or restored`
+        `SNSA device ${serialNumber} has not been selected or restored`
       )
     }
 
