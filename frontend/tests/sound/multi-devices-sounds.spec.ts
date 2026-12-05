@@ -4,17 +4,12 @@ import {
     MakeUser,
     Delete,
     signUp,
-    mockBluetooth,
     addDevice,
     addSound,
 } from "../helper/auths"
 
 test ("multiple devices can each have multiple sounds", async ({ page }) => {
 
-    await mockBluetooth(page, [
-        "SNSA-TEST-001",
-        "SNSA-TEST-002"
-    ])
     await page.goto("/")
 
     const user = MakeUser()
@@ -23,7 +18,7 @@ test ("multiple devices can each have multiple sounds", async ({ page }) => {
         await signUp(page, user)
 
         //Device 1
-        await addDevice(page, "Kitchen SNSA")
+        await addDevice(page, "Kitchen SNSA", "SNSA-001")
 
         await addSound(page, "Microwave Beep")
         await page.pause()        
@@ -39,7 +34,7 @@ test ("multiple devices can each have multiple sounds", async ({ page }) => {
 
 
         //Device 2
-        await addDevice(page, "Laundry SNSA")
+        await addDevice(page, "Laundry SNSA", "SNSA-002")
 
         await addSound(page, "Washer Done")
         

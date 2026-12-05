@@ -3,19 +3,17 @@ import {
     MakeUser, 
     Delete, 
     signUp, 
-    mockBluetooth, 
     addDevice
 } from "../helper/auths"
 
 test("test if device can be delete", async ( { page }) => {
-    await mockBluetooth(page)
 
     await page.goto("/")
 
     const user = MakeUser()
     try { 
         await signUp(page, user)
-        await addDevice(page, "Kitchen SNSA")
+        await addDevice(page, "Kitchen SNSA", "SNSA-001")
 
         await page.getByRole("button", {
             name: "Toggle details"

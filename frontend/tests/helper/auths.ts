@@ -471,32 +471,38 @@ export async function mockBluetooth(
 }
 
 
-export async function addDevice(page: Page, deviceName: string){
-    await page.getByRole("button", {
-        name: "Toggle details",
-    }).click()
+export async function addDevice(
+  page: Page,
+  deviceName: string,
+  serialNumber: string
+) {
+  await page.getByRole("button", {
+    name: "Toggle details",
+  }).click()
 
-    await page.getByRole("button", {
-        name: "Add New Device",
-    }).click()
+  await page.getByRole("button", {
+    name: "Add New Device",
+  }).click()
 
-    await expect(
-        page.getByText("Adding your SNSA device")
-    ).toBeVisible()
+  await expect(
+    page.getByText("Adding your SNSA device")
+  ).toBeVisible()
 
-    await page.getByLabel("Device Name").fill(deviceName)
+  await page.getByLabel("Device Name").fill(deviceName)
 
-    await page.getByRole("button", {
-        name: "Add Device",
-    }).click()
+  await page.getByLabel("Serial Number").fill(serialNumber)
 
-    await expect(
-        page.getByText("Device Add Successful")
-    ).toBeVisible()
+  await page.getByRole("button", {
+    name: "Add Device",
+  }).click()
 
-    await expect(
-        page.getByTestId("selected-device")
-    ).toHaveText(deviceName)
+  await expect(
+    page.getByText("Device Add Successful")
+  ).toBeVisible()
+
+  await expect(
+    page.getByTestId("selected-device")
+  ).toHaveText(deviceName)
 }
 
 export async function addSound(page: Page, soundName:string){

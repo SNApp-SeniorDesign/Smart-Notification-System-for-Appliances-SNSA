@@ -3,14 +3,12 @@ import {
   MakeUser,
   Delete,
   signUp,
-  mockBluetooth,
   addDevice,
 } from "../helper/auths"
 
 test("a sound file can be uploaded using production storage", async ({
   page,
 }) => {
-  await mockBluetooth(page)
 
   await page.goto("/")
 
@@ -18,7 +16,7 @@ test("a sound file can be uploaded using production storage", async ({
 
   try {
     await signUp(page, user)
-    await addDevice(page, "Kitchen SNSA")
+    await addDevice(page, "Kitchen SNSA", "SNSA-001")
 
     await page
       .getByRole("button", { name: /add sound/i })

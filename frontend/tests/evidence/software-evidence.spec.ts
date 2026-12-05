@@ -7,7 +7,6 @@ import {
 import {
   MakeUser,
   Delete,
-  mockBluetooth,
 } from "../helper/auths"
 
 
@@ -29,7 +28,7 @@ async function waitForEvidence(
 
   // Gives you time to take screenshots manually.
   // Increase 60_000 if necessary.
-  await page.waitForTimeout(30_000)
+  await page.waitForTimeout(0)
 }
 
 
@@ -41,7 +40,6 @@ test("software workflow evidence", async ({ page }) => {
   const soundName = "R2 test sound"
 
   try {
-    await mockBluetooth(page)
     await page.goto("/")
 
 
@@ -80,7 +78,7 @@ test("software workflow evidence", async ({ page }) => {
     await signUpDialog
       .getByLabel("Confirm Password")
       .fill(user.password)
-    
+
     await waitForEvidence(
       page,
       "Take a screenshot of the user registration form."
@@ -108,6 +106,8 @@ test("software workflow evidence", async ({ page }) => {
     // Device Registration
     // ----------------------------------------
 
+    const serialNumber = "SNSA-001"
+
     await page
       .getByRole("button", { name: "Toggle details" })
       .click()
@@ -130,6 +130,10 @@ test("software workflow evidence", async ({ page }) => {
     await deviceDialog
       .getByLabel("Device Name")
       .fill(deviceName)
+
+    await deviceDialog
+      .getByLabel("Serial Number")
+      .fill(serialNumber)
 
     await hidePlaywrightIndicators(page)
 

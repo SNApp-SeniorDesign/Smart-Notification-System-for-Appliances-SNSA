@@ -16,7 +16,7 @@ test("a sound can be added using production storage", async ({ page }) => {
 
   try {
     await signUp(page, user)
-    await addDevice(page, "Kitchen SNSA")
+    await addDevice(page, "Kitchen SNSA", "SNSA-001")
 
     await page
       .getByRole("button", { name: "Add Sound" })
