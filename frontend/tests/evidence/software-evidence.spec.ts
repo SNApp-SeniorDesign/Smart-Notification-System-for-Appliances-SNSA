@@ -178,12 +178,22 @@ test("software workflow evidence", async ({ page }) => {
       })
     ).toBeVisible()
 
-    await soundDialog
-      .getByRole("button", { name: "Start Recording" })
-      .click()
+    const soundFileInput = soundDialog.getByLabel(
+      "Or upload a sound file"
+    )
+
+    await expect(soundFileInput).toBeVisible()
+
+    await soundFileInput.setInputFiles({
+      name: "test-sound.mp3",
+      mimeType: "audio/mpeg",
+      buffer: Buffer.from(
+        "fake MP3 data for upload testing"
+      ),
+    })
 
     await expect(
-      soundDialog.getByRole("button", { name: "Save Sound" })
+      soundDialog.getByLabel("Sound Name")
     ).toBeVisible()
 
     await soundDialog
@@ -194,7 +204,7 @@ test("software workflow evidence", async ({ page }) => {
 
     await waitForEvidence(
       page,
-      "Take a screenshot of the completed sound-recording form."
+      "Take a screenshot of the completed sound-upload form."
     )
 
     const createResponsePromise =
@@ -203,7 +213,7 @@ test("software workflow evidence", async ({ page }) => {
 
         return (
           response.request().method() === "POST" &&
-          url.pathname.includes("/sound/")
+          url.pathname.endsWith("/sound/register")
         )
       })
 
@@ -211,7 +221,8 @@ test("software workflow evidence", async ({ page }) => {
       .getByRole("button", { name: "Save Sound" })
       .click()
 
-    const createResponse = await createResponsePromise
+    const createResponse =
+      await createResponsePromise
 
     expect(createResponse.ok()).toBeTruthy()
 

@@ -505,49 +505,70 @@ export async function addDevice(
   ).toHaveText(deviceName)
 }
 
-export async function addSound(page: Page, soundName:string){
+export async function addSound(
+  page: Page,
+  soundName: string
+) {
+  await page
+    .getByRole("button", { name: "Add Sound" })
+    .click()
 
-    await page
-      .getByRole("button", { name: "Add Sound" })
-      .click()
+  const soundDialog = page.getByRole("dialog")
 
-    await expect(
-      page.getByRole("heading", {
-        name: "Record and Save your Sound",
-      })
-    ).toBeVisible()
+  await expect(
+    soundDialog.getByRole("heading", {
+      name: "Record and Save your Sound",
+    })
+  ).toBeVisible()
 
-    await page
-      .getByRole("button", { name: "Start Recording" })
-      .click()
+  const soundFileInput = soundDialog.getByLabel(
+    "Or upload a sound file"
+  )
 
-    await expect(
-      page.getByRole("button", { name: "Save Sound" })
-    ).toBeVisible()
+  await expect(soundFileInput).toBeVisible()
 
-    await page
-      .getByLabel("Sound Name")
-      .fill(soundName)
+  await soundFileInput.setInputFiles({
+    name: "test-sound.mp3",
+    mimeType: "audio/mpeg",
+    buffer: Buffer.from(
+      "fake MP3 data for upload testing"
+    ),
+  })
 
-    const createResponsePromise =
-      page.waitForResponse((response) => {
-        const url = new URL(response.url())
+  await expect(
+    soundDialog.getByLabel("Sound Name")
+  ).toBeVisible()
 
-        return (
-          response.request().method() === "POST" &&
-          url.pathname.includes("/sound/")
-        )
-      })
-    
-    await page.getByRole("button", { name: "Save Sound" }).click()
+  await soundDialog
+    .getByLabel("Sound Name")
+    .fill(soundName)
 
-    const createResponse = await createResponsePromise
+  const createResponsePromise =
+    page.waitForResponse((response) => {
+      const url = new URL(response.url())
 
-    expect(createResponse.ok()).toBeTruthy()
+      return (
+        response.request().method() === "POST" &&
+        url.pathname.endsWith("/sound/register")
+      )
+    })
 
-    await expect(
-      page.getByText(soundName)
-    ).toBeVisible()  
+  await soundDialog
+    .getByRole("button", { name: "Save Sound" })
+    .click()
 
-    return await createResponse.json()
+  const createResponse =
+    await createResponsePromise
+
+  expect(createResponse.ok()).toBeTruthy()
+
+  await expect(
+    page.getByText("Sound added successfully")
+  ).toBeVisible()
+
+  await expect(
+    page.getByText(soundName)
+  ).toBeVisible()
+
+  return await createResponse.json()
 }
