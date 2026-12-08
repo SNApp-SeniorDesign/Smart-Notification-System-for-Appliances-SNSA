@@ -114,27 +114,30 @@ def another_user(db):
 # fixture to create device for repository
 @pytest.fixture
 def device(db, user):
-    device = DeviceDB(
+    device_data = DeviceDB(
         device_name="testDevice",
-        serial_number="testSerialNumber123",
+        serial_number="AA:BB:CC:DD:EE:FF",
         user_id=user.id,
         is_paired=True,
         device_status="online",
     )
-    return DeviceRepository.create_device(db, device)
+
+    return DeviceRepository.create_device(db, device_data)
 
 
 # fixture for another device number 2 of user number 2
 @pytest.fixture
+@pytest.fixture
 def another_device(db, another_user):
-    another_device = DeviceDB(
+    device_data = DeviceDB(
         device_name="Other SNSA",
-        serial_number="SNSA-OTHER-001",
+        serial_number="11:22:33:44:55:66",
         user_id=another_user.id,
         is_paired=True,
         device_status="online",
     )
-    return DeviceRepository.create_device(db, another_device)
+
+    return DeviceRepository.create_device(db, device_data)
 
 
 # fixture to create sound for repository
