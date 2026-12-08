@@ -243,3 +243,33 @@ def test_event_flow_after_auth(
     assert response.status_code == 200
     assert response.json()["notificationsSent"] == 0
     mock_send.assert_called_once()
+
+
+# Serial Number validation
+def test_claim_rejects_invalid_serial_number(client: TestClient):
+    response = client.post(
+        "/device/claim",
+        json={"serial_number": "fake-device"},
+    )
+
+    assert response.status_code == 422
+
+
+def test_claim_rejects_invalid_sNSA_number(client: TestClient):
+    response = client.post(
+        "/device/claim",
+        json={"serial_number": "SNSA-999"},
+    )
+
+    assert response.status_code == 422
+
+
+def test_claim_accepts_valid_sNSA_number(client: TestClient, device):
+    device.serial_number = "SNSA-001"
+
+    response = client.post(
+        "/device/claim",
+        json={"serial_number": "SNSA-001"},
+    )
+
+    assert response.status_code == 201
