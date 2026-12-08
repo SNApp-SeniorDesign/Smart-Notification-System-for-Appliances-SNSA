@@ -14,7 +14,7 @@ class DeviceBase(BaseModel):
 class DeviceCreate(DeviceBase):
     "Input accepted from the client when creating a device"
 
-    serial_number: str
+    serial_number: str = Field(pattern=r"^SNSA-(00[1-9]|010)$")
 
 
 class DeviceResponse(DeviceCreate):
