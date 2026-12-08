@@ -14,7 +14,7 @@ def test_get_by_id(db: Session, user, device):
     assert device_response.id == device.id
     assert device_response.user_id == user.id
     assert device_response.device_name == "testDevice"
-    assert device_response.serial_number == "testSerialNumber123"
+    assert device_response.serial_number == "aa:bb:cc:dd:ee:ff"
     assert device_response.is_paired is True
     assert device_response.device_status == "online"
 
@@ -26,7 +26,7 @@ def test_get_by_device_id(db: Session, device):
     assert device_response.id == device.id
     assert device_response.user_id == device.user_id
     assert device_response.device_name == "testDevice"
-    assert device_response.serial_number == "testSerialNumber123"
+    assert device_response.serial_number == "aa:bb:cc:dd:ee:ff"
     assert device_response.is_paired is True
     assert device_response.device_status == "online"
 
@@ -40,7 +40,7 @@ def test_get_by_device_name(db: Session, device):
     assert device_response.id == device.id
     assert device_response.user_id == device.user_id
     assert device_response.device_name == "testDevice"
-    assert device_response.serial_number == "testSerialNumber123"
+    assert device_response.serial_number == "aa:bb:cc:dd:ee:ff"
     assert device_response.is_paired is True
     assert device_response.device_status == "online"
 
@@ -52,7 +52,7 @@ def test_get_by_serial_number(db: Session, device):
     assert device_response.id == device.id
     assert device_response.user_id == device.user_id
     assert device_response.device_name == "testDevice"
-    assert device_response.serial_number == "testSerialNumber123"
+    assert device_response.serial_number == "aa:bb:cc:dd:ee:ff"
     assert device_response.is_paired is True
     assert device_response.device_status == "online"
 
@@ -147,7 +147,7 @@ def test_get_all_device(db: Session, user):
 
 def test_create_device(db: Session, user):
     device_db = DeviceDB(
-        device_name="testDevice", serial_number="testSerialNumber123", user_id=user.id
+        device_name="testDevice", serial_number="aa:bb:cc:dd:ee:ff", user_id=user.id
     )
 
     device = DeviceRepository.create_device(db, device_db)
@@ -155,7 +155,7 @@ def test_create_device(db: Session, user):
     assert device.id is not None
     assert device.user_id == user.id
     assert device.device_name == "testDevice"
-    assert device.serial_number == "testSerialNumber123"
+    assert device.serial_number == "aa:bb:cc:dd:ee:ff"
 
     assert device.is_paired is False
     assert device.device_status == "offline"
