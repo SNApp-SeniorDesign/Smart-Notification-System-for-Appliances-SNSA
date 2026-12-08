@@ -188,13 +188,15 @@ def test_get_device_with_sound_fail(service, db):
 
 # Post
 
-device_create = DeviceCreate(device_name="testDevice", serial_number="TestSerialNum123")
+device_create = DeviceCreate(
+    device_name="testDevice", serial_number="AA:BB:CC:DD:EE:FF"
+)
 
 
 def test_register_device_success(service, db):
     created_device = DeviceDB(
         device_name="testDevice",
-        serial_number="TestSerialNum123",
+        serial_number="AA:BB:CC:DD:EE:FF",
         user_id=1,
         is_paired=True,
         device_status="online",
@@ -209,14 +211,14 @@ def test_register_device_success(service, db):
     assert result == created_device
 
     service.is_device_name_taken.assert_called_once_with(db, "testDevice", 1)
-    service.is_serial_number_taken.assert_called_once_with(db, "TestSerialNum123")
+    service.is_serial_number_taken.assert_called_once_with(db, "AA:BB:CC:DD:EE:FF")
 
     service.repository.create_device.assert_called_once()
 
     device_arg = service.repository.create_device.call_args.args[1]
 
     assert device_arg.device_name == "testDevice"
-    assert device_arg.serial_number == "TestSerialNum123"
+    assert device_arg.serial_number == "AA:BB:CC:DD:EE:FF"
     assert device_arg.user_id == 1
     assert device_arg.is_paired is True
     assert device_arg.device_status == "online"
@@ -261,7 +263,7 @@ def test_update_device_all_fields(service, db):
 
     db_device = SimpleNamespace(
         device_name="testDevice",
-        serial_number="TestSerialNum123",
+        serial_number="AA:BB:CC:DD:EE:FF",
         user_id=1,
         is_paired=True,
         device_status="online",
@@ -280,7 +282,7 @@ def test_update_device_all_fields(service, db):
     assert db_device.device_name == "newDeviceName"
     assert db_device.is_paired is False
     assert db_device.device_status == "offline"
-    assert db_device.serial_number == "TestSerialNum123"
+    assert db_device.serial_number == "AA:BB:CC:DD:EE:FF"
     assert db_device.user_id == 1
 
     service.repository.update_device.assert_called_once_with(db, db_device)
@@ -290,7 +292,7 @@ def test_update_device_device_name_only(service, db):
 
     db_device = SimpleNamespace(
         device_name="testDevice",
-        serial_number="TestSerialNum123",
+        serial_number="AA:BB:CC:DD:EE:FF",
         user_id=1,
         is_paired=True,
         device_status="online",
@@ -307,7 +309,7 @@ def test_update_device_device_name_only(service, db):
     assert db_device.device_name == "newDeviceName"
     assert db_device.is_paired is True
     assert db_device.device_status == "online"
-    assert db_device.serial_number == "TestSerialNum123"
+    assert db_device.serial_number == "AA:BB:CC:DD:EE:FF"
     assert db_device.user_id == 1
 
     service.repository.update_device.assert_called_once_with(db, db_device)
@@ -317,7 +319,7 @@ def test_update_device_is_paired_only(service, db):
 
     db_device = SimpleNamespace(
         device_name="testDevice",
-        serial_number="TestSerialNum123",
+        serial_number="AA:BB:CC:DD:EE:FF",
         user_id=1,
         is_paired=True,
         device_status="online",
@@ -334,7 +336,7 @@ def test_update_device_is_paired_only(service, db):
     assert db_device.device_name == "testDevice"
     assert db_device.is_paired is False
     assert db_device.device_status == "online"
-    assert db_device.serial_number == "TestSerialNum123"
+    assert db_device.serial_number == "AA:BB:CC:DD:EE:FF"
     assert db_device.user_id == 1
 
     service.repository.update_device.assert_called_once_with(db, db_device)
@@ -344,7 +346,7 @@ def test_update_device_device_status_only(service, db):
 
     db_device = SimpleNamespace(
         device_name="testDevice",
-        serial_number="TestSerialNum123",
+        serial_number="AA:BB:CC:DD:EE:FF",
         user_id=1,
         is_paired=True,
         device_status="online",
@@ -361,7 +363,7 @@ def test_update_device_device_status_only(service, db):
     assert db_device.device_name == "testDevice"
     assert db_device.is_paired is True
     assert db_device.device_status == "offline"
-    assert db_device.serial_number == "TestSerialNum123"
+    assert db_device.serial_number == "AA:BB:CC:DD:EE:FF"
     assert db_device.user_id == 1
 
     service.repository.update_device.assert_called_once_with(db, db_device)

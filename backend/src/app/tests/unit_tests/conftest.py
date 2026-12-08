@@ -127,7 +127,6 @@ def device(db, user):
 
 # fixture for another device number 2 of user number 2
 @pytest.fixture
-@pytest.fixture
 def another_device(db, another_user):
     device_data = DeviceDB(
         device_name="Other SNSA",
