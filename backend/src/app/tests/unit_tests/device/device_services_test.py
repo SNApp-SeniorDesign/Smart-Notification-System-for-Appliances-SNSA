@@ -40,18 +40,18 @@ def test_is_device_name_taken_fail(service, db):
 
 def test_is_serial_number_taken_success(service, db):
     service.repository.get_by_serial_number.return_value = object()
-    result = service.is_serial_number_taken(db, "testSerialNumber123")
+    result = service.is_serial_number_taken(db, "aa:bb:cc:dd:ee:ff")
     assert result is True
     service.repository.get_by_serial_number.assert_called_once_with(
-        db, "testSerialNumber123"
+        db, "aa:bb:cc:dd:ee:ff"
     )
 
 
 def test_is_serial_number_taken_fail(service, db):
     service.repository.get_by_serial_number.return_value = None
-    result = service.is_serial_number_taken(db, "testSerialNumber123")
+    result = service.is_serial_number_taken(db, "aa:bb:cc:dd:ee:ff")
     service.repository.get_by_serial_number.assert_called_once_with(
-        db, "testSerialNumber123"
+        db, "aa:bb:cc:dd:ee:ff"
     )
     assert result is False
 
@@ -76,9 +76,9 @@ def test_get_by_device_name_fail(service, db):
 
 
 def test_get_by_serial_number_succcess(service, db):
-    fake_device = Mock(serial_number="TestSerialNumber123")
+    fake_device = Mock(serial_number="aa:bb:cc:dd:ee:ff")
     service.repository.get_by_serial_number.return_value = fake_device
-    result = service.get_by_serial_number(db, "TestSerialNumber123")
+    result = service.get_by_serial_number(db, "aa:bb:cc:dd:ee:ff")
     assert fake_device == result
 
 
@@ -86,10 +86,10 @@ def test_get_by_serial_number_fail(service, db):
     service.repository.get_by_serial_number.return_value = None
 
     with pytest.raises(HTTPException) as exc_info:
-        service.get_by_serial_number(db, "TestSerialNumber123")
+        service.get_by_serial_number(db, "aa:bb:cc:dd:ee:ff")
 
     service.repository.get_by_serial_number.assert_called_once_with(
-        db, "TestSerialNumber123"
+        db, "aa:bb:cc:dd:ee:ff"
     )
 
     assert exc_info.value.status_code == 404
@@ -100,7 +100,7 @@ def test_get_all_device_success(service, db):
     user_id = 1
 
     fake_set_devices = [
-        Mock("testdevice", "testSerialNumber123"),
+        Mock("testdevice", "aa:bb:cc:dd:ee:ff"),
         Mock("DeviceTest", "SerialNumberTest321"),
         Mock("Testingde", "3456Serialnumb"),
     ]
