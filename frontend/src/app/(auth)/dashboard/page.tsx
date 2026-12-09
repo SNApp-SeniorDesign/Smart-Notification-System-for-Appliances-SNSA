@@ -5,6 +5,7 @@ import { SoundList } from "@/components/useComp/sound/UseSoundList"
 import {type Sound} from "@/components/useComp/sound/UseSoundCard"
 import {useDashboardContext} from "@/components/useComp/general/DashboardContext"
 import { DialogSoundForm } from "@/components/useComp/sound/UseDialogSoundMenu"
+import { SnsaIcon } from "@/components/useComp/general/SnsaIcon"
 
 export default function Dashboard(){
     const [selectedSound, setSelectedSound] = React.useState<Sound | null>(null)
@@ -16,7 +17,8 @@ export default function Dashboard(){
     }
     return(
         <div>
-            <div className="flex items-center justify-center bg-primary text-primary-foreground p-4">
+            <div className="flex flex-col items-center justify-center bg-primary text-primary-foreground p-4">
+                <SnsaIcon className="mb-6 aspect-square w-[clamp(3.5rem,14vw,5.625rem)]" />
                 <h1>SNSA Device</h1>
             </div>
             <CollapsibleDeviceMenu />
