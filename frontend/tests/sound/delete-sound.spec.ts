@@ -17,7 +17,7 @@ test("a sound can be deleted", async ({ page }) => {
 
   try {
     await signUp(page, user)
-    await addDevice(page, "Kitchen SNSA", "SNSA-001")
+    await addDevice(page, "Kitchen SNSA", "AA:BB:CC:DD:EE:FF")
     await addSound(page, "Test Sound")
 
     const soundCard = page.getByRole("button", {

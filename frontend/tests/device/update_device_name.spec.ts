@@ -15,7 +15,7 @@ test ("Test if able to change device name", async ( { page }) => {
 
     try {
         await signUp(page, user)
-        await addDevice(page, "Kitchen SNSA", "SNSA-001")
+        await addDevice(page, "Kitchen SNSA", "AA:BB:CC:DD:EE:FF")
 
         await page.getByRole("button", {
             name: "Toggle details"

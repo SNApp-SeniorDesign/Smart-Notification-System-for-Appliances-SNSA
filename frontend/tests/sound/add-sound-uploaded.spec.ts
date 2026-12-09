@@ -16,7 +16,7 @@ test("a sound file can be uploaded using production storage", async ({
 
   try {
     await signUp(page, user)
-    await addDevice(page, "Kitchen SNSA", "SNSA-001")
+    await addDevice(page, "Kitchen SNSA", "AA:BB:CC:DD:EE:FF")
 
     await page
       .getByRole("button", { name: /add sound/i })

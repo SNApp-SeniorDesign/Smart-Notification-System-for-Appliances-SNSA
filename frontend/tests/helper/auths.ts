@@ -132,7 +132,7 @@ export async function LogOut(page: Page, user: ReturnType<typeof MakeUser>) {
 
 export async function mockBluetooth(
   page: Page,
-  serialNumbers: string[] = ["SNSA-TEST-001"],
+  serialNumbers: string[] = ["AA:BB:CC:DD:EE:FF"],
   isPaired = false
 ): Promise<void> {
   await page.addInitScript(

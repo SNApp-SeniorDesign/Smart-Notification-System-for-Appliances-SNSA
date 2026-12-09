@@ -13,7 +13,7 @@ test("test if device can be delete", async ( { page }) => {
     const user = MakeUser()
     try { 
         await signUp(page, user)
-        await addDevice(page, "Kitchen SNSA", "SNSA-001")
+        await addDevice(page, "Kitchen SNSA", "AA:BB:CC:DD:EE:FF")
 
         await page.getByRole("button", {
             name: "Toggle details"

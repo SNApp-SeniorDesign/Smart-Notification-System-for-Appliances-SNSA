@@ -106,7 +106,7 @@ test("software workflow evidence", async ({ page }) => {
     // Device Registration
     // ----------------------------------------
 
-    const serialNumber = "SNSA-001"
+    const serialNumber = "AA:BB:CC:DD:EE:FF"
 
     await page
       .getByRole("button", { name: "Toggle details" })

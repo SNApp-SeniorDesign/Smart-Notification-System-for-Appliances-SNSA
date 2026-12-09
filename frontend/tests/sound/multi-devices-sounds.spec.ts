@@ -18,7 +18,7 @@ test ("multiple devices can each have multiple sounds", async ({ page }) => {
         await signUp(page, user)
 
         //Device 1
-        await addDevice(page, "Kitchen SNSA", "SNSA-001")
+        await addDevice(page, "Kitchen SNSA", "AA:BB:CC:DD:EE:FF")
 
         await addSound(page, "Microwave Beep")
     
@@ -34,7 +34,7 @@ test ("multiple devices can each have multiple sounds", async ({ page }) => {
 
 
         //Device 2
-        await addDevice(page, "Laundry SNSA", "SNSA-002")
+        await addDevice(page, "Laundry SNSA", "34:56:78:90:AB:CD")
 
         await addSound(page, "Washer Done")
         

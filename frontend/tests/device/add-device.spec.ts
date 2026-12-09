@@ -32,7 +32,7 @@ test("test if device can be added through the internet", async ({
     )
 
     await page.getByLabel("Serial Number").fill(
-      "SNSA-001"
+      "AA:BB:CC:DD:EE:FF"
     )
 
     await page.getByRole("button", {

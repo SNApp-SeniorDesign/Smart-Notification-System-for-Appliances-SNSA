@@ -179,14 +179,14 @@ export function AddDeviceForm({
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
                     <FieldLabel htmlFor="serial_number">
-                      Serial Number
+                      SNSA device MAC Address (Serial Number)
                     </FieldLabel>
 
                     <Input
                       {...field}
                       id="serial_number"
                       aria-invalid={fieldState.invalid}
-                      placeholder="SNSA-001"
+                      placeholder="AA:BB:CC:DD:EE:FF"
                       autoComplete="off"
                     />
 
