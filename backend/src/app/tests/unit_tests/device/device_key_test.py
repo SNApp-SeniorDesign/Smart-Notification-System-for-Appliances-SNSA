@@ -264,12 +264,10 @@ def test_claim_rejects_invalid_sNSA_number(client: TestClient):
     assert response.status_code == 422
 
 
-def test_claim_accepts_valid_sNSA_number(client: TestClient, device):
-    device.serial_number = "SNSA-001"
-
+def test_claim_accepts_valid_mac_address(client: TestClient, device):
     response = client.post(
         "/device/claim",
-        json={"serial_number": "SNSA-001"},
+        json={"serial_number": "AA:BB:CC:DD:EE:FF"},
     )
 
     assert response.status_code == 201

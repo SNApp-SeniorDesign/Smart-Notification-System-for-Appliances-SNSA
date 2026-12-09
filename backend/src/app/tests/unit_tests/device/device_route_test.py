@@ -20,7 +20,7 @@ def test_register_device_success(client: TestClient, db, user):
 
     response = client.post(
         "/device/",
-        json={"device_name": "Test Device", "serial_number": "TestSerial123"},
+        json={"device_name": "Test Device", "serial_number": "AA:BB:CC:DD:EE:FF"},
         headers=headers,
     )
 
@@ -31,7 +31,7 @@ def test_register_device_success(client: TestClient, db, user):
     assert data["is_paired"] is True
     assert data["device_status"] == "online"
     assert data["device_name"] == "Test Device"
-    assert data["serial_number"] == "TestSerial123"
+    assert data["serial_number"] == "AA:BB:CC:DD:EE:FF"
     assert data["user_id"] == user.id
 
 
@@ -40,14 +40,14 @@ def test_register_device_duplicate_serial(client: TestClient, db, user):
 
     payload = {
         "device_name": "Test Device",
-        "serial_number": "TestSerial123",
+        "serial_number": "AA:BB:CC:DD:EE:FF",
     }
 
     client.post("/device/", json=payload, headers=headers)
 
     response = client.post(
         "/device/",
-        json={"device_name": "Another Device", "serial_number": "TestSerial123"},
+        json={"device_name": "Another Device", "serial_number": "AA:BB:CC:DD:EE:FF"},
         headers=headers,
     )
     assert response.status_code == 400
@@ -59,14 +59,14 @@ def test_register_device_duplicate_name(client: TestClient, db, user):
 
     payload = {
         "device_name": "Test Device",
-        "serial_number": "TestSerial123",
+        "serial_number": "AA:BB:CC:DD:EE:FF",
     }
 
     client.post("/device/", json=payload, headers=headers)
 
     response = client.post(
         "/device/",
-        json={"device_name": "Test Device", "serial_number": "TestSerial321"},
+        json={"device_name": "Test Device", "serial_number": "11:22:33:44:55:66"},
         headers=headers,
     )
     assert response.status_code == 400
@@ -78,7 +78,7 @@ def test_register_device_unauthorized(client: TestClient):
         "/device/",
         json={
             "device_name": "Test Device",
-            "serial_number": "TestSerial123",
+            "serial_number": "AA:BB:CC:DD:EE:FF",
         },
     )
     assert response.status_code in {401, 403}
@@ -92,12 +92,12 @@ def test_get_all_devices(client: TestClient, db, user):
 
     client.post(
         "/device/",
-        json={"device_name": "Test Device 1", "serial_number": "TestSerial123"},
+        json={"device_name": "Test Device 1", "serial_number": "AA:BB:CC:DD:EE:FF"},
         headers=headers,
     )
     client.post(
         "/device/",
-        json={"device_name": "Test Device 2", "serial_number": "TestSerial456"},
+        json={"device_name": "Test Device 2", "serial_number": "11:22:33:44:55:67"},
         headers=headers,
     )
 
@@ -130,7 +130,7 @@ def test_get_device_by_id_success(client: TestClient, db, user):
 
     device_response = client.post(
         "/device/",
-        json={"device_name": "Test Device", "serial_number": "TestSerial123"},
+        json={"device_name": "Test Device", "serial_number": "AA:BB:CC:DD:EE:FF"},
         headers=headers,
     )
 
@@ -141,7 +141,7 @@ def test_get_device_by_id_success(client: TestClient, db, user):
     data = response.json()
     assert data["id"] == device_id
     assert data["device_name"] == "Test Device"
-    assert data["serial_number"] == "TestSerial123"
+    assert data["serial_number"] == "AA:BB:CC:DD:EE:FF"
     assert data["user_id"] == user.id
     assert data["is_paired"] is True
     assert data["device_status"] == "online"
@@ -163,7 +163,7 @@ def test_get_device_with_sounds_success(client: TestClient, db, user):
         "/device/",
         json={
             "device_name": "Test Device",
-            "serial_number": "TestSerial123",
+            "serial_number": "AA:BB:CC:DD:EE:FF",
         },
         headers=headers,
     )
@@ -214,7 +214,7 @@ def test_get_device_with_sounds_empty(client: TestClient, db, user):
         "/device/",
         json={
             "device_name": "Test Device",
-            "serial_number": "TestSerial123",
+            "serial_number": "AA:BB:CC:DD:EE:FF",
         },
         headers=headers,
     )
@@ -241,7 +241,7 @@ def test_update_device_success(client: TestClient, db, user):
 
     device_response = client.post(
         "/device/",
-        json={"device_name": "Test Device", "serial_number": "TestSerial123"},
+        json={"device_name": "Test Device", "serial_number": "AA:BB:CC:DD:EE:FF"},
         headers=headers,
     )
 
@@ -273,7 +273,7 @@ def test_delete_device_success(client: TestClient, db, user):
 
     device_response = client.post(
         "/device/",
-        json={"device_name": "Test Device", "serial_number": "TestSerial123"},
+        json={"device_name": "Test Device", "serial_number": "AA:BB:CC:DD:EE:FF"},
         headers=headers,
     )
 

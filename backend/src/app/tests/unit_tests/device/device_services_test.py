@@ -101,7 +101,7 @@ def test_get_all_device_success(service, db):
 
     fake_set_devices = [
         Mock("testdevice", "aa:bb:cc:dd:ee:ff"),
-        Mock("DeviceTest", "SerialNumberTest321"),
+        Mock("DeviceTest", "11:22:33:44:55:66"),
         Mock("Testingde", "3456Serialnumb"),
     ]
 
@@ -211,7 +211,7 @@ def test_register_device_success(service, db):
     assert result == created_device
 
     service.is_device_name_taken.assert_called_once_with(db, "testDevice", 1)
-    service.is_serial_number_taken.assert_called_once_with(db, "AA:BB:CC:DD:EE:FF")
+    service.is_serial_number_taken.assert_called_once_with(db, "aa:bb:cc:dd:ee:ff")
 
     service.repository.create_device.assert_called_once()
 

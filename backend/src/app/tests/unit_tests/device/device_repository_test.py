@@ -117,9 +117,9 @@ def test_get_device_with_sound_fail(db: Session, user, device):
 
 def test_get_all_device(db: Session, user):
     expected_devices = [
-        ("testdevice", "testSeriaNumber123"),
-        ("DeviceTest", "SerialNumberTest321"),
-        ("Testingde", "3456SerialNumb"),
+        ("testdevice", "AA:BB:CC:DD:EE:FF"),
+        ("DeviceTest", "11:22:33:44:55:66"),
+        ("Testingde", "34:56:78:90:AB:CD"),
     ]
 
     for device_name, serial_number in expected_devices:
