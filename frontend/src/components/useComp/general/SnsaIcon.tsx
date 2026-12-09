@@ -9,12 +9,14 @@ export function SnsaIcon({
   color = "currentColor",
   className,
 }: SnsaIconProps) {
+  const dimension = className ? undefined : size
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 512 512"
-      width={size}
-      height={size}
+      width={dimension}
+      height={dimension}
       className={className}
       aria-label="SNSA logo"
       role="img"
