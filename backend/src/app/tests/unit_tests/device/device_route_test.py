@@ -31,7 +31,7 @@ def test_register_device_success(client: TestClient, db, user):
     assert data["is_paired"] is True
     assert data["device_status"] == "online"
     assert data["device_name"] == "Test Device"
-    assert data["serial_number"] == "AA:BB:CC:DD:EE:FF"
+    assert data["serial_number"] == "aa:bb:cc:dd:ee:ff"
     assert data["user_id"] == user.id
 
 
@@ -141,7 +141,7 @@ def test_get_device_by_id_success(client: TestClient, db, user):
     data = response.json()
     assert data["id"] == device_id
     assert data["device_name"] == "Test Device"
-    assert data["serial_number"] == "AA:BB:CC:DD:EE:FF"
+    assert data["serial_number"] == "aa:bb:cc:dd:ee:ff"
     assert data["user_id"] == user.id
     assert data["is_paired"] is True
     assert data["device_status"] == "online"

@@ -218,7 +218,7 @@ def test_register_device_success(service, db):
     device_arg = service.repository.create_device.call_args.args[1]
 
     assert device_arg.device_name == "testDevice"
-    assert device_arg.serial_number == "AA:BB:CC:DD:EE:FF"
+    assert device_arg.serial_number == "aa:bb:cc:dd:ee:ff"
     assert device_arg.user_id == 1
     assert device_arg.is_paired is True
     assert device_arg.device_status == "online"
